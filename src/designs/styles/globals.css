@@ -1,5 +1,153 @@
+/* Nyimak AI design tokens (Tailwind v4 + daisyUI 5), from Nexa's mockup (nyimak-design/src/theme.css). */
 @import "tailwindcss";
 
 @plugin "daisyui" {
-  themes: light --default, dark --prefersdark;
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "nyimak";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #FFFBF5;
+  --color-base-200: #FFF3E4;
+  --color-base-300: #F5E3D0;
+  --color-base-content: #3A2333;
+  --color-primary: #FF7B54;
+  --color-primary-content: #3A2333;
+  --color-secondary: #C9B6FF;
+  --color-secondary-content: #2E1F4D;
+  --color-accent: #8FD9B6;
+  --color-accent-content: #1E3A2D;
+  --color-neutral: #3A2333;
+  --color-neutral-content: #FFF4E6;
+  --color-info: #9CCBFF;
+  --color-info-content: #13314F;
+  --color-success: #8FD9B6;
+  --color-success-content: #1E3A2D;
+  --color-warning: #FFD27A;
+  --color-warning-content: #4A3300;
+  --color-error: #FF8A8A;
+  --color-error-content: #4A1015;
+  --radius-selector: 2rem;
+  --radius-field: 1rem;
+  --radius-box: 1.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "nyimak-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #241A22;
+  --color-base-200: #2E222C;
+  --color-base-300: #3C2E39;
+  --color-base-content: #F7EBDD;
+  --color-primary: #FF8E6B;
+  --color-primary-content: #2A1520;
+  --color-secondary: #B9A3FF;
+  --color-secondary-content: #1E1433;
+  --color-accent: #82D1AC;
+  --color-accent-content: #13291F;
+  --color-neutral: #F7EBDD;
+  --color-neutral-content: #241A22;
+  --color-info: #8CC0FA;
+  --color-info-content: #0F2540;
+  --color-success: #82D1AC;
+  --color-success-content: #13291F;
+  --color-warning: #F5C76A;
+  --color-warning-content: #3A2800;
+  --color-error: #FF8585;
+  --color-error-content: #3A0D12;
+  --radius-selector: 2rem;
+  --radius-field: 1rem;
+  --radius-box: 1.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Fredoka and Plus Jakarta Sans (OFL, @fontsource-variable), bundled so the extension works offline. */
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/fredoka-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/fredoka-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, "Nunito", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --color-ink: #3A2333;
+  --color-ink-soft: #6E5566;   /* secondary text on base-100/200 */
+  --color-coral-ink: #B8431F;  /* coral for text on light surfaces (primary itself is fill-only) */
+  --color-peach: #FFE3D3;
+  --color-lilac: #EFE8FF;
+  --color-mint: #E2F6EC;
+  --color-butter: #FFF1C9;
+  --shadow-soft: 0 1px 2px rgb(58 35 51 / 0.06), 0 8px 24px -8px rgb(58 35 51 / 0.14);
+  --shadow-pop: 0 2px 0 rgb(58 35 51 / 0.9);
+  --animate-bob: bob 1.6s ease-in-out infinite;
+  --animate-eq: eq 1s ease-in-out infinite;
+  --animate-ring: ring 2s ease-out infinite;
+  @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
+  @keyframes eq { 0%,100% { transform: scaleY(.35) } 50% { transform: scaleY(1) } }
+  @keyframes ring { 0% { transform: scale(.9); opacity: .55 } 100% { transform: scale(1.45); opacity: 0 } }
+}
+
+@layer base {
+  html { font-family: var(--font-sans); }
+  h1, h2, h3, .font-display { font-family: var(--font-display); }
+}
+
+/* Dark theme: the mockup's fixed ink and pastel tokens follow the theme too. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ink: #F7EBDD;
+    --color-ink-soft: #CDB9C6;
+    --color-coral-ink: #FFA285;
+    --color-peach: #4A2E2A;
+    --color-lilac: #362C4D;
+    --color-mint: #22392F;
+    --color-butter: #44391F;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob, .animate-eq, .animate-ring { animation: none; }
 }

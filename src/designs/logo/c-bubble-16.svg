@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="Nyimak AI">
+  <rect width="16" height="16" rx="4" fill="#8FD9B6"/>
+  <path d="M3.5 3 h9 a1.5 1.5 0 0 1 1.5 1.5 v5 a1.5 1.5 0 0 1 -1.5 1.5 h-4 l-3 2.5 v-2.5 h-2 a1.5 1.5 0 0 1 -1.5 -1.5 v-5 a1.5 1.5 0 0 1 1.5 -1.5 z" fill="#FFF4E6"/>
+  <g stroke="#3A2333" stroke-width="1.4" stroke-linecap="round"><path d="M5.5 6 v2"/><path d="M8 5 v4"/><path d="M10.5 6 v2"/></g>
+</svg>

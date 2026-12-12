@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Nyimak AI">
+  <rect width="128" height="128" rx="34" fill="#8FD9B6"/>
+  <path d="M30 26 h68 a14 14 0 0 1 14 14 v40 a14 14 0 0 1 -14 14 h-34 l-20 16 v-16 h-14 a14 14 0 0 1 -14 -14 v-40 a14 14 0 0 1 14 -14 z" fill="#FFF4E6"/>
+  <g stroke="#3A2333" stroke-width="9" stroke-linecap="round">
+    <path d="M40 54 v12"/><path d="M56 44 v32"/><path d="M72 50 v20"/><path d="M88 56 v8"/>
+  </g>
+</svg>
