@@ -70,7 +70,7 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 /**
  * A local OpenAI-compatible API (`/v1/models`, `/v1/chat/completions`) that records what it was sent,
- * plus a "lecture" page that plays an Indonesian clip as the tab's audio.
+ * plus a "lecture" page that plays an Indonesian clip as the tab's audio once the test starts it.
  * @param lectureWav - path of the clip the lecture page plays
  * @param delayMs - how long each completion takes, so the processing screen can be seen
  */
@@ -92,7 +92,7 @@ export async function startMockApi(lectureWav: string, delayMs = 1500) {
     }
     if (url.pathname === '/lecture.html') {
       response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      response.end('<!doctype html><title>Basis Data – Normalisasi 3NF</title><h1>Kuliah daring</h1><audio src="/lecture.wav" autoplay loop controls></audio>');
+      response.end('<!doctype html><title>Basis Data – Normalisasi 3NF</title><h1>Kuliah daring</h1><audio src="/lecture.wav" preload="auto" controls></audio>');
       return;
     }
 

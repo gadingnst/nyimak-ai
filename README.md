@@ -57,7 +57,7 @@ bun run test:e2e   # build, lalu uji end-to-end di Chromium dengan mock API loka
 
 ### Uji end-to-end
 
-`bun run test:e2e` memuat ekstensi hasil build ke Chromium (`/usr/bin/chromium`, atau `CHROMIUM_PATH`). Mikrofon palsu memutar klip suara berbahasa Indonesia, dan sebuah halaman uji memutar klip lain sebagai audio tab. Uji ini berjalan dari Pengaturan, rekam, proses, halaman sesi, kedua ekspor, salin ringkasan, sampai Riwayat. Mock API lokal memeriksa bahwa ia menerima WAV 16 kHz mono bersuara sebagai `input_audio`. Tangkapan layar setiap layar tersimpan di `e2e-artifacts/mock/`.
+`bun run test:e2e` memuat ekstensi hasil build ke Chromium (`/usr/bin/chromium`, atau `CHROMIUM_PATH`). Mikrofon palsu memutar pertanyaan mahasiswa berbahasa Indonesia di awal rekaman, lalu sebuah halaman uji memutar klip kuliah sebagai audio tab, bergantian supaya kedua suara bisa ditranskripsi. Uji ini memastikan tab tersebut benar-benar bersuara (Playwright membisukan Chromium headless secara bawaan, dan tab yang bisu terekam sebagai hening). Uji ini berjalan dari Pengaturan, rekam, proses, halaman sesi, kedua ekspor, salin ringkasan, sampai Riwayat. Mock API lokal memeriksa bahwa ia menerima WAV 16 kHz mono bersuara sebagai `input_audio`. Tangkapan layar setiap layar tersimpan di `e2e-artifacts/mock/`.
 
 Untuk menjalankannya sekali ke API sungguhan:
 

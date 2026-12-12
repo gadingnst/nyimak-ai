@@ -14,7 +14,8 @@ import { MOCK_API_KEY, startMockApi } from './support/mock-api';
  */
 
 const ARTIFACTS = join('e2e-artifacts', process.env.NYIMAK_E2E_BASE_URL ? 'real' : 'mock');
-const RECORD_SECONDS = Number(process.env.NYIMAK_E2E_RECORD_SECONDS ?? 20);
+/** The fake microphone asks its question in the first 6 s; the lecture starts after it, so the voices take turns. */
+const LECTURE_START_MS = 7_000;
 const real = process.env.NYIMAK_E2E_BASE_URL
   ? {
     baseUrl: process.env.NYIMAK_E2E_BASE_URL,
@@ -66,7 +67,8 @@ test('record, transcribe, summarise, export and list a session', async() => {
     }
     await shot(dashboard, '03-pengaturan');
 
-    // 3. The lecture tab plays Indonesian speech; the side panel records it with the (fake) microphone.
+    // 3. A student asks a question into the (fake) microphone, then the lecture tab plays: the side panel
+    //    records both. The microphone clip is the question followed by silence, and the lecture plays once.
     const lecture = await context.newPage();
     await lecture.goto(`${mock.origin}/lecture.html`);
     const tabId = await worker.evaluate(async() => {
@@ -87,7 +89,17 @@ test('record, transcribe, summarise, export and list a session', async() => {
 
     await panel.getByTestId('record-start').click();
     await expect(panel.getByTestId('recorder-status')).toHaveAttribute('data-status', 'recording', { timeout: 15_000 });
-    await panel.waitForTimeout(RECORD_SECONDS * 1000);
+    const recordingStartedAt = Date.now();
+    await panel.waitForTimeout(LECTURE_START_MS);
+    await lecture.evaluate(() => document.querySelector('audio')!.play());
+    // The lecture must be audible: a muted tab is recorded as silence, and only the microphone would be transcribed.
+    await expect.poll(() => worker.evaluate(async(id: number) => {
+      const { chrome } = globalThis as any;
+      return (await chrome.tabs.get(id)).audible as boolean;
+    }, tabId!), { timeout: 10_000 }).toBe(true);
+    await expect.poll(() => lecture.evaluate(() => document.querySelector('audio')!.ended), { timeout: 60_000 }).toBe(true);
+    await panel.waitForTimeout(1_000);
+    const recordedSeconds = (Date.now() - recordingStartedAt) / 1000;
     await expect(panel.getByTestId('recorder-timer')).not.toHaveText('00:00');
     await shot(panel, '05-panel-rekam');
 
@@ -163,7 +175,7 @@ test('record, transcribe, summarise, export and list a session', async() => {
       for (const request of transcriptions) {
         expect(request.model).toBe('mock/gemini-2.5-flash-audio');
         expect(request.audio).toMatchObject({ format: 'wav', riff: true, sampleRate: 16_000, channels: 1 });
-        expect(request.audio?.bytes ?? 0).toBeGreaterThan(16_000 * 2 * (RECORD_SECONDS - 5));
+        expect(request.audio?.bytes ?? 0).toBeGreaterThan(16_000 * 2 * (recordedSeconds - 5));
         expect(request.audio?.rms ?? 0).toBeGreaterThan(0.01);
       }
       expect(summaries).toHaveLength(1);

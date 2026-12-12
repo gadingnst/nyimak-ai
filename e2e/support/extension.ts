@@ -14,7 +14,7 @@ export function unpackedExtensionId(path: string): string {
 }
 
 export interface LaunchOptions {
-  /** WAV the fake microphone plays, looped. */
+  /** WAV the fake microphone plays, looped from when the microphone is opened. */
   micWav: string;
 }
 
@@ -32,6 +32,8 @@ export async function launchWithExtension(options: LaunchOptions): Promise<{ con
     executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium',
     headless: process.env.HEADED ? false : true,
     acceptDownloads: true,
+    // Playwright mutes headless Chromium; a muted tab is silent to tabCapture, so the lecture would not be recorded.
+    ignoreDefaultArgs: ['--mute-audio'],
     args: [
       `--disable-extensions-except=${EXTENSION_PATH}`,
       `--load-extension=${EXTENSION_PATH}`,
