@@ -1,29 +1,42 @@
-/**
- * Capture steps run by the background service worker. Stubs until recording is implemented.
- */
+import { browser } from 'wxt/browser';
+
+import { RECORDER_OFFSCREEN_PATH } from '@/configs/recorder';
 
 /**
- * Stream id for the audio of a tab, handed to the offscreen document.
- * TODO(recording): `browser.tabCapture.getMediaStreamId({ targetTabId: tabId })`; needs the user's
- * gesture on the extension (toolbar button or side panel) for that tab.
+ * Stream id for the audio of a tab, handed to the offscreen document. Chrome allows it once the user
+ * has invoked the extension on that tab (the toolbar button that opens the side panel).
+ * @param tabId - the tab to record
  */
-export async function getTabStreamId(_tabId: number): Promise<string> {
-  throw new Error('Tab capture is not implemented yet');
+export async function getTabStreamId(tabId: number): Promise<string> {
+  return browser.tabCapture.getMediaStreamId({ targetTabId: tabId });
 }
 
-/**
- * Opens the offscreen document (RECORDER_OFFSCREEN_PATH) unless it is already open.
- * TODO(recording): `browser.offscreen.createDocument({ url, reasons: ['USER_MEDIA'], justification })`,
- * guarded by `browser.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] })`.
- */
+async function hasOffscreenDocument(): Promise<boolean> {
+  const contexts = await browser.runtime.getContexts({
+    contextTypes: [browser.runtime.ContextType.OFFSCREEN_DOCUMENT],
+    documentUrls: [browser.runtime.getURL(RECORDER_OFFSCREEN_PATH)]
+  });
+  return contexts.length > 0;
+}
+
+let creating: Promise<void> | null = null;
+
+/** Opens the offscreen document (RECORDER_OFFSCREEN_PATH) unless it is already open. */
 export async function ensureOffscreenDocument(): Promise<void> {
-  throw new Error('Offscreen document is not implemented yet');
+  if (await hasOffscreenDocument()) return;
+  creating ??= browser.offscreen.createDocument({
+    url: RECORDER_OFFSCREEN_PATH,
+    reasons: [browser.offscreen.Reason.USER_MEDIA],
+    justification: 'Record the tab and microphone audio of a lecture or meeting, then transcribe it.'
+  }).finally(() => {
+    creating = null;
+  });
+  await creating;
 }
 
-/**
- * Closes the offscreen document after a recording.
- * TODO(recording): `browser.offscreen.closeDocument()`.
- */
+/** Closes the offscreen document once nothing runs in it. */
 export async function closeOffscreenDocument(): Promise<void> {
-  throw new Error('Offscreen document is not implemented yet');
+  if (await hasOffscreenDocument()) {
+    await browser.offscreen.closeDocument();
+  }
 }

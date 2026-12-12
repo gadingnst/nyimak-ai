@@ -1,15 +1,11 @@
 import createContentLocales from '@/packages/libs/I18n/locales';
 
 const dashboardLayoutLocales = createContentLocales({
-  appName: {
-    id: 'Nyimak AI'
-  },
-  history: {
-    id: 'Riwayat'
-  },
-  settings: {
-    id: 'Pengaturan'
-  }
+  history: { id: 'Riwayat' },
+  settings: { id: 'Pengaturan' },
+  storedLocally: { id: 'Disimpan lokal' },
+  storedLocallyHint: { id: 'Rekaman & transkrip cuma ada di browser ini.' },
+  sessions: { id: 'sesi' }
 });
 
 export default dashboardLayoutLocales;

@@ -1,63 +1,49 @@
 import createContentLocales from '@/packages/libs/I18n/locales';
 
 const recorderLocales = createContentLocales({
-  appName: {
-    id: 'Nyimak AI'
-  },
-  statusIdle: {
-    id: 'Siap merekam'
-  },
-  statusStarting: {
-    id: 'Memulai…'
-  },
-  statusRecording: {
-    id: 'Merekam'
-  },
-  statusStopping: {
-    id: 'Menghentikan…'
-  },
-  statusError: {
-    id: 'Gagal'
-  },
-  duration: {
-    id: 'Durasi'
-  },
-  sources: {
-    id: 'Sumber suara'
-  },
-  sourceTab: {
-    id: 'Audio tab'
-  },
-  sourceMic: {
-    id: 'Mikrofon'
-  },
-  start: {
-    id: 'Mulai rekam'
-  },
-  stop: {
-    id: 'Berhenti'
-  },
-  errorNoSource: {
-    id: 'Pilih minimal satu sumber suara.'
-  },
-  errorCaptureFailed: {
-    id: 'Gagal mulai merekam. Coba lagi.'
-  },
-  errorUnreachable: {
-    id: 'Latar belakang ekstensi tidak menjawab. Muat ulang ekstensi.'
-  },
-  recentTitle: {
-    id: 'Rekaman terakhir'
-  },
-  recentEmpty: {
-    id: 'Belum ada rekaman.'
-  },
-  viewAll: {
-    id: 'Lihat semua riwayat'
-  },
-  settings: {
-    id: 'Pengaturan'
-  }
+  statusIdle: { id: 'Siap merekam' },
+  statusStarting: { id: 'Memulai…' },
+  statusRecording: { id: 'Merekam' },
+  statusStopping: { id: 'Menyimpan…' },
+  statusProcessing: { id: 'Memproses' },
+  statusError: { id: 'Gagal' },
+  idleHint: { id: 'Buka tab kuliah atau rapat, lalu mulai.' },
+  recordingHint: { id: 'Lagi nyimak… santai, dicatat kok.' },
+  titleLabel: { id: 'Judul sesi' },
+  titlePlaceholder: { id: 'Misal: Kalkulus II – Pertemuan 5' },
+  sources: { id: 'Sumber suara' },
+  sourceTab: { id: 'Audio tab' },
+  sourceTabHint: { id: 'Google Meet, Zoom web, YouTube' },
+  sourceMic: { id: 'Mikrofon' },
+  sourceMicHint: { id: 'Suara kamu sendiri saat bertanya' },
+  sourceMicActive: { id: 'Aktif' },
+  sourceOff: { id: 'Tidak direkam' },
+  start: { id: 'Mulai rekam' },
+  stop: { id: 'Berhenti' },
+  micPermissionNeeded: { id: 'Izinkan Nyimak AI memakai mikrofon dulu.' },
+  micPermissionAction: { id: 'Beri izin' },
+  errorNoSource: { id: 'Pilih minimal satu sumber suara.' },
+  errorCaptureFailed: { id: 'Gagal mulai merekam. Klik ikon Nyimak AI di toolbar tab ini, lalu coba lagi.' },
+  errorMicDenied: { id: 'Mikrofon tidak bisa dipakai. Beri izin mikrofon, atau matikan sumber mikrofon.' },
+  errorSaveFailed: { id: 'Rekaman gagal disimpan.' },
+  errorUnreachable: { id: 'Latar belakang ekstensi tidak menjawab. Muat ulang ekstensi.' },
+  notConfigured: { id: 'Isi Base URL, API key, dan model di Pengaturan supaya rekaman bisa ditranskrip.' },
+  openSettings: { id: 'Buka Pengaturan' },
+  processingTranscript: { id: 'Lagi bikin transkrip…' },
+  processingSummary: { id: 'Lagi bikin ringkasan…' },
+  processingHint: { id: 'Panel ini boleh ditutup. Hasilnya tersimpan di Riwayat.' },
+  stepSaved: { id: 'Rekaman disimpan' },
+  stepSavedDetail: { id: 'Tersimpan di perangkat ini' },
+  stepTranscript: { id: 'Transkrip bertimestamp' },
+  stepTranscriptDetail: { id: 'Dikirim ke' },
+  stepParts: { id: 'bagian' },
+  stepSummary: { id: 'Ringkasan' },
+  stepSummaryDetail: { id: 'Poin penting, keputusan, tugas' },
+  recentTitle: { id: 'Rekaman terakhir' },
+  recentEmpty: { id: 'Belum ada rekaman.' },
+  viewAll: { id: 'Lihat semua' },
+  history: { id: 'Riwayat' },
+  settings: { id: 'Pengaturan' }
 });
 
 export default recorderLocales;

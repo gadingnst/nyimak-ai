@@ -1,6 +1,7 @@
 import { createHashHistory, createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 
 import HistoryPage from '@/modules/History/History.page';
+import MicrophonePage from '@/modules/Microphone/Microphone.page';
 import NotFoundPage from '@/modules/NotFound/NotFound.page';
 import SessionPage from '@/modules/Session/Session.page';
 import SettingsPage from '@/modules/Settings/Settings.page';
@@ -23,6 +24,12 @@ const sessionRoute = createRoute({
   component: SessionRoute
 });
 
+const microphoneRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/mic',
+  component: MicrophonePage
+});
+
 const settingsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/settings',
@@ -35,7 +42,7 @@ function SessionRoute() {
   return <SessionPage id={id} />;
 }
 
-const routeTree = rootRoute.addChildren([historyRoute, sessionRoute, settingsRoute]);
+const routeTree = rootRoute.addChildren([historyRoute, sessionRoute, settingsRoute, microphoneRoute]);
 
 // Hash history: extension pages are files (`dashboard.html`), so routes live after the `#`.
 const router = createRouter({ routeTree, history: createHashHistory() });

@@ -12,6 +12,9 @@ import type {
 /** Chrome's error when no context listens, for example no page open during a broadcast. */
 const NO_RECEIVER_ERROR = 'Receiving end does not exist';
 
+/** Thrown by `sendMessage` when contexts listen but none handles the message. */
+const NO_HANDLER_ERROR = 'No handler answered';
+
 function isMessage<K extends MessageType>(message: unknown, type: K): message is Message<K> {
   return typeof message === 'object' && message !== null && (message as Message).type === type;
 }
@@ -25,7 +28,7 @@ export async function sendMessage<K extends MessageType>(type: K, ...args: Messa
   const message: Message<K> = { type, payload: args[0] as MessagePayload<K> };
   const reply: MessageReply<K> | undefined = await browser.runtime.sendMessage(message);
   if (!reply) {
-    throw new Error(`No handler answered ${type}`);
+    throw new Error(`${NO_HANDLER_ERROR} ${type}`);
   }
   if (!reply.ok) {
     throw new Error(reply.error);
@@ -42,7 +45,9 @@ export async function broadcastMessage<K extends MessageType>(type: K, ...args: 
   try {
     await sendMessage(type, ...args);
   } catch (error) {
-    if (!(error instanceof Error && error.message.includes(NO_RECEIVER_ERROR))) {
+    const isUnheard = error instanceof Error
+      && (error.message.includes(NO_RECEIVER_ERROR) || error.message.startsWith(NO_HANDLER_ERROR));
+    if (!isUnheard) {
       throw error;
     }
   }

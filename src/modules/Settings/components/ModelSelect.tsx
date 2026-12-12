@@ -1,28 +1,35 @@
-import { GEMINI_MODELS } from '@/configs/gemini';
 import useLanguage from '@/packages/libs/I18n/useLanguage';
-import useSettings from '@/packages/libs/Settings/useSettings';
 
 import settingsLocales from '../Settings.locales';
 
-function ModelSelect() {
+export interface ModelSelectProps {
+  id: string;
+  label: string;
+  value: string;
+  models: string[];
+  onChange: (model: string) => void;
+}
+
+/** A model picker; the saved model stays listed even before the list is loaded. */
+function ModelSelect(_props: ModelSelectProps) {
+  const { id, label, value, models, onChange } = _props;
   const content = settingsLocales(useLanguage());
-  const [settings, setSettings] = useSettings();
+  const options = value && !models.includes(value) ? [value, ...models] : models;
 
   return (
-    <div className="fieldset">
-      <label htmlFor="gemini-model" className="fieldset-legend">{content.modelLabel}</label>
+    <label htmlFor={id} className="flex flex-col gap-1.5">
+      <span className="text-sm font-semibold">{label}</span>
       <select
-        id="gemini-model"
-        className="select w-full"
-        value={settings.model}
-        onChange={event => setSettings(current => ({ ...current, model: event.target.value }))}
+        id={id}
+        data-testid={id}
+        className="select w-full rounded-field border-base-300 bg-base-200"
+        value={value}
+        onChange={event => onChange(event.target.value)}
       >
-        {GEMINI_MODELS.map(model => (
-          <option key={model.id} value={model.id}>{model.label}</option>
-        ))}
+        <option value="" disabled>{content.chooseModel}</option>
+        {options.map(model => <option key={model} value={model}>{model}</option>)}
       </select>
-      <p className="label">{content.modelHint}</p>
-    </div>
+    </label>
   );
 }
 

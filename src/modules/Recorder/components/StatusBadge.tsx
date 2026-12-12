@@ -9,11 +9,12 @@ export interface StatusBadgeProps {
 }
 
 const statusClasses: Record<RecordingStatus, string> = {
-  idle: 'badge-ghost',
-  starting: 'badge-warning',
-  recording: 'badge-error',
-  stopping: 'badge-warning',
-  error: 'badge-error badge-outline'
+  idle: 'bg-base-100 shadow-soft',
+  starting: 'bg-warning text-warning-content',
+  recording: 'bg-error text-error-content',
+  stopping: 'bg-warning text-warning-content',
+  processing: 'bg-secondary text-secondary-content',
+  error: 'bg-base-100 text-coral-ink shadow-soft'
 };
 
 function StatusBadge(_props: StatusBadgeProps) {
@@ -24,12 +25,16 @@ function StatusBadge(_props: StatusBadgeProps) {
     starting: content.statusStarting,
     recording: content.statusRecording,
     stopping: content.statusStopping,
+    processing: content.statusProcessing,
     error: content.statusError
   };
 
   return (
-    <span className={cn(['badge gap-1', statusClasses[status]])}>
-      {status === 'recording' && <span className="status status-error animate-pulse" />}
+    <span data-testid="recorder-status" data-status={status} className={cn(['badge gap-1.5 border-0 font-semibold', statusClasses[status]])}>
+      {status === 'idle' && <span className="size-2 rounded-full bg-accent" />}
+      {status === 'recording' && <span className="size-2 animate-pulse rounded-full bg-error-content" />}
+      {(status === 'processing' || status === 'starting' || status === 'stopping') && <span className="loading loading-spinner size-3" />}
+      {status === 'error' && <span className="size-2 rounded-full bg-error" />}
       {labels[status]}
     </span>
   );
