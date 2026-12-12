@@ -20,8 +20,8 @@ function useRecordingState() {
     return removeListener;
   }, []);
 
-  const start = useCallback((sources: RecordingSources) => {
-    return sendMessage('recorder:start', { sources })
+  const start = useCallback((sources: RecordingSources, tabId?: number, title?: string) => {
+    return sendMessage('recorder:start', { sources, tabId, title })
       .then(setState)
       .catch(() => setUnreachable(true));
   }, []);

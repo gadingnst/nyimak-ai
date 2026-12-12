@@ -1,57 +1,42 @@
 import createContentLocales from '@/packages/libs/I18n/locales';
 
 const sessionLocales = createContentLocales({
-  loading: {
-    id: 'Memuat sesi…'
-  },
-  loadFailed: {
-    id: 'Sesi tidak bisa dimuat.'
-  },
-  notFound: {
-    id: 'Sesi tidak ditemukan.'
-  },
-  backToHistory: {
-    id: 'Kembali ke riwayat'
-  },
-  date: {
-    id: 'Tanggal'
-  },
-  duration: {
-    id: 'Durasi'
-  },
-  summaryTitle: {
-    id: 'Ringkasan'
-  },
-  summaryEmpty: {
-    id: 'Belum ada ringkasan.'
-  },
-  summarize: {
-    id: 'Buat ringkasan'
-  },
-  summarizeMissingApiKey: {
-    id: 'Isi API key Gemini di Pengaturan dulu.'
-  },
-  summarizeNotImplemented: {
-    id: 'Ringkasan dengan Gemini belum tersedia di versi ini.'
-  },
-  summarizeFailed: {
-    id: 'Gagal membuat ringkasan. Coba lagi.'
-  },
-  transcriptTitle: {
-    id: 'Transkrip'
-  },
-  transcriptEmpty: {
-    id: 'Transkrip belum ada.'
-  },
-  export: {
-    id: 'Ekspor'
-  },
-  exportMarkdown: {
-    id: 'Markdown (.md)'
-  },
-  exportText: {
-    id: 'Teks (.txt)'
-  }
+  loading: { id: 'Memuat sesi…' },
+  loadFailed: { id: 'Sesi tidak bisa dimuat.' },
+  notFound: { id: 'Sesi tidak ditemukan.' },
+  backToHistory: { id: 'Riwayat' },
+  date: { id: 'Tanggal' },
+  duration: { id: 'Durasi' },
+  sources: { id: 'Sumber' },
+  rename: { id: 'Ubah judul' },
+  save: { id: 'Simpan' },
+  cancel: { id: 'Batal' },
+  summaryTitle: { id: 'Ringkasan' },
+  summaryBy: { id: 'dibuat' },
+  summaryEmpty: { id: 'Belum ada ringkasan.' },
+  keyPoints: { id: 'Poin penting' },
+  decisions: { id: 'Keputusan' },
+  tasks: { id: 'Tugas' },
+  noneKeyPoints: { id: 'Tidak ada poin penting.' },
+  noneDecisions: { id: 'Tidak ada keputusan.' },
+  noneTasks: { id: 'Tidak ada tugas.' },
+  transcriptTitle: { id: 'Transkrip' },
+  transcriptSearch: { id: 'Cari di transkrip' },
+  transcriptEmpty: { id: 'Transkrip belum ada.' },
+  transcriptNoMatch: { id: 'Tidak ada yang cocok.' },
+  export: { id: 'Ekspor' },
+  exportMarkdown: { id: 'Markdown' },
+  exportText: { id: 'Teks biasa' },
+  copySummary: { id: 'Salin ringkasan' },
+  copied: { id: 'Ringkasan disalin' },
+  processingNow: { id: 'Sedang membuat transkrip dan ringkasan…' },
+  recordedNotice: { id: 'Rekaman ini belum ditranskrip.' },
+  failedNotice: { id: 'Pemrosesan gagal:' },
+  processNow: { id: 'Proses sekarang' },
+  processAgain: { id: 'Proses ulang' },
+  missingSettings: { id: 'Isi Base URL, API key, dan model di Pengaturan dulu.' },
+  delete: { id: 'Hapus sesi' },
+  deleteConfirm: { id: 'Hapus sesi ini beserta rekamannya? Tidak bisa dibatalkan.' }
 });
 
 export default sessionLocales;

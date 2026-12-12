@@ -2,7 +2,7 @@
   "name": "nyimak-ai",
   "version": "0.1.0",
   "private": true,
-  "description": "Ekstensi Chrome/Edge untuk merekam, mentranskripsi, dan merangkum kuliah atau rapat daring dengan Gemini.",
+  "description": "Ekstensi Chrome/Edge untuk merekam, mentranskripsi, dan merangkum kuliah atau rapat daring lewat API kompatibel OpenAI.",
   "type": "module",
   "scripts": {
     "dev": "wxt",

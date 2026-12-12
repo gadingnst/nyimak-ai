@@ -1,6 +1,3 @@
-import { Circle, Square } from 'lucide-react';
-
-import Button from '@/packages/components/base/Buttons/Button';
 import useLanguage from '@/packages/libs/I18n/useLanguage';
 import type { RecordingStatus } from '@/packages/libs/Recorder/interface';
 
@@ -20,30 +17,30 @@ function RecordButton(_props: RecordButtonProps) {
 
   if (status === 'recording' || status === 'stopping') {
     return (
-      <Button
-        variant="error"
-        size="lg"
-        block
-        loading={isBusy}
-        icon={<Square className="h-5 w-5" />}
+      <button
+        type="button"
+        data-testid="record-stop"
+        disabled={isBusy}
         onClick={onStop}
+        className="btn btn-lg h-14 rounded-full border-2 border-ink bg-ink font-display text-lg font-semibold text-neutral-content shadow-pop hover:bg-ink"
       >
+        {isBusy ? <span className="loading loading-spinner loading-sm" /> : <span className="size-3.5 rounded-[3px] bg-primary" />}
         {content.stop}
-      </Button>
+      </button>
     );
   }
 
   return (
-    <Button
-      size="lg"
-      block
-      loading={isBusy}
-      disabled={disabled}
-      icon={<Circle className="h-5 w-5" />}
+    <button
+      type="button"
+      data-testid="record-start"
+      disabled={disabled || isBusy}
       onClick={onStart}
+      className="btn btn-primary btn-lg h-14 rounded-full border-2 border-ink font-display text-lg font-semibold shadow-pop"
     >
+      {isBusy ? <span className="loading loading-spinner loading-sm" /> : <span className="size-3.5 rounded-full bg-error ring-2 ring-ink" />}
       {content.start}
-    </Button>
+    </button>
   );
 }
 
