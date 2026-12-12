@@ -109,8 +109,8 @@ function SettingsPage() {
                 {missing && <span className="text-sm text-coral-ink">{content.missingFields}</span>}
               </div>
               {check.state === 'valid' && (
-                <p data-testid="connection-status" data-state="valid" className="flex items-center gap-1.5 text-sm font-semibold text-accent-content">
-                  <CircleCheck className="size-4 text-[#2F8A5F]" />
+                <p data-testid="connection-status" data-state="valid" className="flex items-center gap-1.5 text-sm font-semibold text-mint-ink">
+                  <CircleCheck className="size-4" />
                   {content.saved} · {content.valid}, {check.models.length} {content.validModels} · {content.checkedAt}{' '}
                   {new Intl.DateTimeFormat(getLanguageTag(language), { timeStyle: 'short' }).format(check.checkedAt)}
                 </p>

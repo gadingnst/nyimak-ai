@@ -41,7 +41,7 @@ function DashboardLayout() {
         </nav>
         <div className="mt-auto rounded-box bg-mint p-4 text-sm">
           <p className="flex items-center gap-2 font-semibold"><HardDrive className="size-4" />{content.storedLocally}</p>
-          <p className="mt-1 text-[13px] leading-snug text-accent-content">
+          <p className="mt-1 text-[13px] leading-snug text-mint-ink">
             {content.storedLocallyHint}
             {usage && ` ${usage.sessions} ${content.sessions} · ${formatBytes(usage.bytes, getLanguageTag(language))}`}
           </p>

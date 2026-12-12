@@ -70,7 +70,7 @@ function ExportMenu(_props: ExportMenuProps) {
           </li>
         </ul>
       </div>
-      {isCopied && <span role="status" className="text-xs font-semibold text-accent-content">{content.copied}</span>}
+      {isCopied && <span role="status" className="text-xs font-semibold text-mint-ink">{content.copied}</span>}
     </div>
   );
 }

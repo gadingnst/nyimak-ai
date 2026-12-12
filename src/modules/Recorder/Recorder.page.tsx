@@ -120,7 +120,7 @@ function RecorderPage() {
         </p>
       )}
 
-      <RecentSessions dim={isActive || showProcessing} limit={isActive ? 1 : 2} revision={revision} />
+      <RecentSessions limit={isActive ? 1 : 2} revision={revision} />
 
       <footer className="mt-auto flex items-center justify-between border-t border-base-300 pt-3 text-sm">
         <a href={getDashboardUrl('/')} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-semibold text-ink-soft hover:text-ink">

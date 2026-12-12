@@ -20,7 +20,7 @@ interface SourceRowProps {
 function SourceRow(_props: SourceRowProps) {
   const { icon, label, hint, checked, disabled, testId, onChange } = _props;
   return (
-    <label className={cn(['flex items-center gap-3 rounded-field bg-base-100 px-3 py-2.5 shadow-soft', disabled && 'opacity-70'])}>
+    <label className={'flex items-center gap-3 rounded-field bg-base-100 px-3 py-2.5 shadow-soft'}>
       <span className={cn(['grid size-9 place-items-center rounded-[0.8rem]', checked ? 'bg-mint' : 'bg-base-200'])}>{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold">{label}</span>
