@@ -31,13 +31,14 @@ function MicrophonePage() {
       <p className="max-w-xl text-ink-soft">{content.pageHint}</p>
       <button
         type="button"
+        data-testid="microphone-allow"
         className="btn mt-6 h-11 rounded-full border-2 border-ink bg-primary px-6 font-semibold text-primary-content shadow-pop"
         onClick={() => void ask()}
       >
         <Mic className="size-4" />
         {content.allow}
       </button>
-      {outcome === 'granted' && <p className="mt-4 flex items-center gap-1.5 font-semibold text-accent-content"><CircleCheck className="size-4 text-[#2F8A5F]" />{content.granted}</p>}
+      {outcome === 'granted' && <p data-testid="microphone-granted" className="mt-4 flex items-center gap-1.5 font-semibold text-mint-ink"><CircleCheck className="size-4" />{content.granted}</p>}
       {outcome === 'denied' && <p className="mt-4 flex items-center gap-1.5 font-semibold text-coral-ink"><CircleX className="size-4" />{content.denied}</p>}
     </div>
   );

@@ -116,6 +116,7 @@
   --color-ink: #3A2333;
   --color-ink-soft: #6E5566;   /* secondary text on base-100/200 */
   --color-coral-ink: #B8431F;  /* coral for text on light surfaces (primary itself is fill-only) */
+  --color-mint-ink: #1F6B47;   /* success text on any surface (accent-content is only for text on an accent fill) */
   --color-peach: #FFE3D3;
   --color-lilac: #EFE8FF;
   --color-mint: #E2F6EC;
@@ -146,6 +147,7 @@ html, body { font-family: var(--font-sans); font-size: 1rem; }
     --color-ink: #F7EBDD;
     --color-ink-soft: #CDB9C6;
     --color-coral-ink: #FFA285;
+    --color-mint-ink: #82D1AC;
     --color-peach: #4A2E2A;
     --color-lilac: #362C4D;
     --color-mint: #22392F;

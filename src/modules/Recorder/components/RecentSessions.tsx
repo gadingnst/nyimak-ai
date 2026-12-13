@@ -14,13 +14,12 @@ import recorderLocales from '../Recorder.locales';
 const TINTS = ['bg-peach', 'bg-lilac', 'bg-mint'];
 
 export interface RecentSessionsProps {
-  dim?: boolean;
   limit?: number;
   revision: string;
 }
 
 function RecentSessions(_props: RecentSessionsProps) {
-  const { dim = false, limit = 2, revision } = _props;
+  const { limit = 2, revision } = _props;
   const language = useLanguage();
   const content = recorderLocales(language);
   const common = commonLocales(language);
@@ -28,7 +27,7 @@ function RecentSessions(_props: RecentSessionsProps) {
   const { data: sessions = [] } = useRecentSessions(revision);
 
   return (
-    <section className={cn(['flex flex-col gap-2', dim && 'opacity-60'])}>
+    <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <h2 className="font-display text-base font-semibold">{content.recentTitle}</h2>
         <a href={getDashboardUrl('/')} target="_blank" rel="noreferrer" className="text-sm font-semibold text-coral-ink hover:underline">

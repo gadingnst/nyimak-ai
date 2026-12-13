@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { auditContrast, type ContrastFailure } from './support/contrast';
 import { launchWithExtension } from './support/extension';
 import { MOCK_API_KEY, startMockApi } from './support/mock-api';
 
@@ -27,9 +28,13 @@ const real = process.env.NYIMAK_E2E_BASE_URL
 
 test.setTimeout(real ? 15 * 60_000 : 4 * 60_000);
 
+const contrastFailures: ContrastFailure[] = [];
+
+/** A screenshot of the screen as it is, and its text checked for contrast in light and in dark. */
 async function shot(page: Page, name: string) {
   mkdirSync(ARTIFACTS, { recursive: true });
   await page.screenshot({ path: join(ARTIFACTS, `${name}.png`), fullPage: true });
+  contrastFailures.push(...await auditContrast(page, name));
 }
 
 test('record, transcribe, summarise, export and list a session', async() => {
@@ -184,6 +189,14 @@ test('record, transcribe, summarise, export and list a session', async() => {
       await expect(lines).toHaveCount(3 * transcriptions.length);
       await expect(dashboard.getByTestId('summary-tasks')).toContainText('Kumpulkan tugas desain ERD');
     }
+
+    // 7. The microphone permission page after the grant, then every screen's text readable in both themes.
+    await dashboard.goto(extensionUrl('dashboard.html#/mic'));
+    await dashboard.getByTestId('microphone-allow').click();
+    await expect(dashboard.getByTestId('microphone-granted')).toBeVisible();
+    await shot(dashboard, '10-izin-mikrofon');
+    writeFileSync(join(ARTIFACTS, 'contrast.json'), JSON.stringify(contrastFailures, null, 2));
+    expect(contrastFailures).toEqual([]);
   } finally {
     await context.close();
     await mock.close();
